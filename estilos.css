@@ -1,0 +1,217 @@
+/* --- CONFIGURACIÓN GENERAL Y FUENTES --- */
+/* Importamos la fuente VT323 desde Google Fonts para tener la estética de texto pixelado estilo máquina arcade */
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+/* Variables de la paleta elegida de Color Hunt (090040, 471396, b13bff, ffcc00) */
+/* paleta de colores sacada de https://colorhunt.co/palette/090040471396b13bffffcc00 */
+:root {
+    --bg-color: #090040;
+    --container-bg: #471396;
+    --border-color: #b13bff;
+    --accent-color: #ffcc00;
+    --text-main: #f0f0f0;
+    --btn-hover: #b13bff;
+}
+
+/* PALETA NUEVA 1: RETRO WAVE / SUNSET -> https://colorhunt.co/palette/003049d62828f77f00fcbf49 */
+body.tema-sunset {
+    --bg-color: #003049;       /* Azul profundo */
+    --container-bg: #d62828;   /* Rojo fuego */
+    --border-color: #f77f00;   /* Naranja atardecer */
+    --accent-color: #fcbf49;   /* Amarillo atenuado */
+    --btn-hover: #f77f00;
+}
+
+/* PALETA NUEVA 2: OUTRUN / SYNTH CHIPS -> https://colorhunt.co/palette/1a05a28f0177de1a58f67d31 */
+body.tema-synth {
+    --bg-color: #1a05a2;       /* Azul eléctrico místico */
+    --container-bg: #8f0177;   /* Magenta clásico arcade */
+    --border-color: #de1a58;   /* Rosa neón intenso */
+    --accent-color: #f67d31;   /* Naranja brillante */
+    --btn-hover: #de1a58;
+}
+
+/* Asegura el cálculo correcto de tamaños incluyendo bordes y paddings para evitar desbordamientos */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* Desplazamiento suave para que la web baje de forma fluida al pulsar los enlaces del menú */
+html { scroll-behavior: smooth; }
+
+/* CURSORES PERSONALIZADOS: Cambiamos la flecha típica por los guantes diseñados en Aseprite */
+*:not(input):not(textarea) { cursor: url('img/mano1.png'), auto !important; }
+*:not(input):not(textarea):active { cursor: url('img/mano2.png'), auto !important; }
+
+body {
+    margin: 0; padding: 0;
+    font-family: 'VT323', monospace;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-size: 1.4rem;
+    overflow-x: hidden; /* Evita la barra de navegación horizontal si algo sobresale */
+    transition: background-color 0.4s ease; /* Transición suave al cambiar de skin */
+}
+
+/* --- EFECTO RETRO CRT --- */
+/* Capa fija transparente que simula las líneas de escaneo de las televisiones viejas */
+.efecto-crt {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), 
+                linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+    background-size: 100% 4px, 3px 100%;
+    z-index: 9999;
+    pointer-events: none; /* Permite que los clics atraviesen esta capa para pulsar los botones */
+    animation: parpadeo-crt 0.15s infinite; /* Simula la vibración analógica de la luz */
+}
+
+@keyframes parpadeo-crt { 
+    0% { opacity: 0.9; } 
+    50% { opacity: 1; } 
+    100% { opacity: 0.9; } 
+}
+
+/* Añade un sombreado oscuro en las esquinas para dar el efecto de tubo de pantalla curvado */
+.efecto-crt::after {
+    content: " "; display: block; position: absolute; top: 0; left: 0; bottom: 0; right: 0;
+    background: radial-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.2) 100%);
+    pointer-events: none;
+}
+
+/* --- CABECERA Y MENÚ DE NAVEGACIÓN --- */
+header {
+    background-color: #04001a; padding: 2rem; text-align: center;
+    border-bottom: 4px solid var(--accent-color); position: relative; overflow: hidden;
+}
+
+h1 { margin: 0; color: var(--accent-color); font-size: 3rem; text-transform: uppercase; text-shadow: 3px 3px 0px rgba(177, 59, 255, 0.5); }
+
+.nav-lista {
+    list-style: none; padding: 0; margin: 1.5rem 0 0 0;
+    display: flex; justify-content: center; gap: 30px;
+}
+.nav-lista a { color: var(--text-main); text-decoration: none; font-size: 1.6rem; transition: all 0.3s ease; }
+.nav-lista a:hover { color: var(--accent-color); text-shadow: 0 0 8px var(--accent-color); }
+
+/* --- BICHO PATRULLERO --- */
+/* Bicho que se mueve por la parte superior de la pantalla, usa un gif y un png, la lógica la controla js */
+.contenedor-bicho { position: absolute; bottom: 0; left: 0; width: 100%; height: 64px; pointer-events: none; }
+.bicho-patrullero { position: absolute; height: 100%; width: auto; left: -10%; }
+
+@keyframes patrulla-movimiento {
+    from { left: -10%; }
+    to { left: 95%; }
+}
+
+/* --- CUADRÍCULA Y BLOQUES PRINCIPALES --- */
+main { max-width: 1200px; width: 95%; margin: 3rem auto; }
+
+section { 
+    background-color: var(--container-bg); border: 3px solid var(--border-color); 
+    padding: 2.5rem; margin-bottom: 3rem; border-radius: 8px; box-shadow: 8px 8px 0px rgba(0,0,0,0.5); 
+    transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+h2 { color: var(--accent-color); border-bottom: 2px dashed var(--border-color); padding-bottom: 0.5rem; margin-bottom: 1.5rem; font-size: 2.2rem; }
+
+/* Maquetación en Grid de dos columnas para las especialidades */
+#servicios { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+#servicios h2 { grid-column: 1 / -1; }
+article { background-color: var(--bg-color); padding: 1.5rem; border: 2px solid var(--border-color); border-radius: 4px; box-sizing: border-box; transition: background-color 0.4s ease, border-color 0.4s ease; }
+
+/* Forzamos a que la sección del minijuego ocupe las dos columnas completas del grid */
+.seccion-juego-completo { grid-column: 1 / -1; margin-top: 1rem; }
+
+/* --- TRATAMIENTO DE IMÁGENES MULTIMEDIA --- */
+.img-fluida { 
+    display: block; width: 100% !important; height: auto; 
+    border: 2px solid var(--border-color); margin: 1.5rem 0; 
+    image-rendering: pixelated; /* Evita que el navegador difumine los bordes de las capturas e imágenes en Pixel Art */
+}
+
+/* Iconos pequeños de habilidades */
+.contenedor-logos { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 2rem; justify-content: center; }
+.logo-skill { width: 55px !important; height: 55px !important; background: white; padding: 5px; border-radius: 4px; border: 1px solid var(--border-color); object-fit: contain; }
+
+/* --- CONTENEDOR DEL JUEGO Y PANTALLA COMPLETA --- */
+.zona-controles-juego { display: flex; justify-content: center; margin: 1rem 0; }
+#btn-fullscreen { background: var(--accent-color); color: black; font-size: 1.2rem; padding: 0.6rem 1.5rem; }
+
+.contenedor-arcade {
+    position: relative; width: 100%; max-width: 720px; margin: 1.5rem auto;
+    border: 4px solid var(--border-color); border-radius: 8px; background-color: #000;
+    box-shadow: 0 0 20px rgba(177, 59, 255, 0.5); overflow: hidden;
+}
+.contenedor-arcade iframe { display: block; width: 100%; height: 450px; border: none; background: transparent; }
+
+/* Ajustes elásticos nativos cuando JavaScript activa la pantalla completa sobre el contenedor div */
+.contenedor-arcade:fullscreen {
+    max-width: 100vw !important; width: 100vw !important; height: 100vh !important;
+    margin: 0 !important; border: none !important; border-radius: 0 !important;
+}
+.contenedor-arcade:fullscreen iframe { height: 100vh !important; width: 100vw !important; }
+
+/* --- FORMULARIO DE CONTACTO --- */
+form { display: flex; flex-direction: column; gap: 1.5rem; }
+.campo { display: flex; flex-direction: column; gap: 0.5rem; }
+input, textarea { padding: 1rem; background: var(--bg-color); border: 2px solid var(--border-color); color: white; font-family: inherit; font-size: 1.2rem; box-sizing: border-box; width: 100%; }
+button { background: var(--accent-color); color: black; padding: 1.2rem; border: none; font-family: inherit; font-weight: bold; text-transform: uppercase; cursor: pointer; font-size: 1.3rem; transition: all 0.2s ease; }
+button:hover { background: white; color: black; }
+
+/* --- REPRODUCTOR DE AUDIO FLOTANTE (Izquierda) --- */
+#contenedor-audio { position: fixed; bottom: 20px; left: 20px; z-index: 1000; }
+#btn-audio { padding: 10px 15px; background: var(--bg-color); border: 2px solid var(--accent-color); color: var(--accent-color); border-radius: 4px; font-family: inherit; cursor: pointer; font-weight: bold; transition: all 0.2s ease; }
+#btn-audio:hover { background: var(--accent-color); color: black; }
+
+/* --- CONTROLES DE LA WEB: SKIN Y SUBIR (Derecha Corregidos Estrictos) --- */
+#btn-skin { 
+    position: fixed; bottom: 20px; right: 175px; z-index: 1000;
+    
+    /* Forzamos un ancho y alto exacto absoluto para que midan idénticos en cualquier pantalla */
+    width: 140px; 
+    height: 42px; 
+    
+    /* Centrado total por Flexbox para agrupar icono y texto sin romper las dimensiones */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    
+    padding: 0; background: var(--bg-color); border: 2px solid var(--accent-color); 
+    color: var(--accent-color); border-radius: 4px; font-family: inherit; cursor: pointer; 
+    font-weight: bold; font-size: 1.15rem; transition: all 0.2s ease; 
+}
+#btn-skin:hover { background: var(--accent-color); color: black; }
+
+#btn-arriba {
+    position: fixed; bottom: 20px; right: 20px; z-index: 1000;
+    
+    /* Ancho y alto clavados al milímetro con el botón de skin */
+    width: 140px;
+    height: 42px;
+    
+    /* Mismo comportamiento Flexbox de centrado */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    
+    padding: 0; background: var(--bg-color); border: 2px solid var(--accent-color); 
+    color: var(--accent-color); border-radius: 4px; text-decoration: none; font-family: inherit;
+    font-weight: bold; font-size: 1.15rem; transition: all 0.2s ease;
+}
+#btn-arriba:hover { background: var(--accent-color); color: black; }
+
+/* --- PIE DE PÁGINA --- */
+footer { text-align: center; padding: 3rem; background: #04001a; border-top: 4px solid var(--accent-color); }
+
+/* --- RESPONSIVE DESIGN (MEDIA QUERIES) --- */
+@media (max-width: 900px) { 
+    #servicios { grid-template-columns: 1fr; } /* Pasa el grid a una sola columna en pantallas pequeñas o móviles */
+    .seccion-juego-completo { grid-column: auto; } 
+    
+    /* En pantallas pequeñas reducimos el ancho fijo y ajustamos distancias para que no se amontonen */
+    #btn-skin { right: 145px; bottom: 15px; width: 115px; height: 38px; font-size: 1.05rem; }
+    #btn-arriba { right: 15px; bottom: 15px; width: 115px; height: 38px; font-size: 1.05rem; }
+    #contenedor-audio { left: 15px; bottom: 15px; }
+}
